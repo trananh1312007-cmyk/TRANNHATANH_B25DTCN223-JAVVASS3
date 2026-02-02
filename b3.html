@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Gia hạn mượn sách</title>
+</head>
+
+<body>
+
+<h2>Chương trình xử lý gia hạn mượn sách</h2>
+
+<div id="ketqua"></div>
+
+<script>
+
+let tiepTuc = "co";
+let thanhCong = 0;
+let thatBai = 0;
+let output = "";
+
+while (tiepTuc === "co") {
+
+    tiepTuc = prompt("Có yêu cầu gia hạn mới không? (co/khong)");
+
+    if (tiepTuc === "khong") {
+        break;
+    }
+
+    let tenBanDoc = prompt("Tên bạn đọc:");
+    let tenSach = prompt("Tên sách:");
+
+    let soNgayDaMuon = parseInt(prompt("Số ngày đã mượn hiện tại:"));
+    while (soNgayDaMuon < 1 || isNaN(soNgayDaMuon)) {
+        soNgayDaMuon = parseInt(prompt("Nhập lại số ngày đã mượn (>=1):"));
+    }
+
+    let soNgayGiaHan = parseInt(prompt("Số ngày muốn gia hạn thêm:"));
+    while (soNgayGiaHan < 1 || isNaN(soNgayGiaHan)) {
+        soNgayGiaHan = parseInt(prompt("Nhập lại số ngày gia hạn (>=1):"));
+    }
+
+    let tongNgay = soNgayDaMuon + soNgayGiaHan;
+
+    output += "<p>Bạn đọc: " + tenBanDoc + "<br>";
+    output += "Sách: " + tenSach + "<br>";
+    output += "Tổng ngày sau gia hạn: " + tongNgay + "<br>";
+
+    if (tongNgay > 80) {
+        output += "Không được gia hạn: Tổng thời gian vượt quá 80 ngày</p><hr>";
+        thatBai++;
+    }
+    else if (soNgayDaMuon > 45) {
+        output += "Không được gia hạn: Đã mượn quá lâu (>45 ngày)</p><hr>";
+        thatBai++;
+    }
+    else {
+        output += "Gia hạn thành công</p><hr>";
+        thanhCong++;
+    }
+}
+
+// thống kê cuối ca
+output += "<h3>Thống kê cuối ca</h3>";
+output += "Số lần gia hạn thành công: " + thanhCong + "<br>";
+output += "Số lần gia hạn không thành công: " + thatBai;
+
+document.getElementById("ketqua").innerHTML = output;
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Kiểm kê sách</title>
+</head>
+
+<body>
+
+<h2>Chương trình kiểm kê sách</h2>
+
+<div id="ketqua"></div>
+
+<script>
+
+let tiepTuc = "co";
+
+let tongSach = 0;
+let sachMat = 0;
+let sachHet = 0;
+let tonNhieu = 0;
+let tonBinhThuong = 0;
+
+let output = "";
+
+while (tiepTuc === "co") {
+
+    tiepTuc = prompt("Tiếp tục kiểm kê sách tiếp theo? (co/khong)");
+
+    if (tiepTuc === "khong") {
+        break;
+    }
+
+    let maSach = prompt("Mã sách:");
+    while(maSach === ""){
+        maSach = prompt("Mã sách không được trống. Nhập lại:");
+    }
+
+    let tenSach = prompt("Tên sách:");
+
+    let soLuong = parseInt(prompt("Số lượng thực tế trong kho:"));
+    while(soLuong < 0 || isNaN(soLuong)){
+        soLuong = parseInt(prompt("Số lượng phải >=0. Nhập lại:"));
+    }
+
+    let tinhTrang = parseInt(prompt("Tình trạng sách (1-Bình thường, 2-Mất):"));
+    while(tinhTrang !== 1 && tinhTrang !== 2){
+        tinhTrang = parseInt(prompt("Chỉ nhập 1 hoặc 2:"));
+    }
+
+    output += "<p>Mã sách: " + maSach + "<br>";
+    output += "Tên sách: " + tenSach + "<br>";
+
+    // xử lý theo thứ tự ưu tiên
+    if(tinhTrang === 2){
+        output += "Kết quả: Sách mất</p><hr>";
+        sachMat++;
+    }
+    else if(tinhTrang === 1 && soLuong === 0){
+        output += "Kết quả: Sách hết (vẫn còn hệ thống)</p><hr>";
+        sachHet++;
+    }
+    else if(tinhTrang === 1 && soLuong >= 10){
+        output += "Kết quả: Sách tồn kho nhiều</p><hr>";
+        tonNhieu++;
+    }
+    else{
+        output += "Kết quả: Sách tồn kho bình thường</p><hr>";
+        tonBinhThuong++;
+    }
+
+    tongSach++;
+}
+
+// báo cáo cuối phiên
+output += "<h3>Báo cáo kiểm kê</h3>";
+output += "Tổng số sách đã kiểm kê: " + tongSach + "<br>";
+output += "Số sách mất: " + sachMat + "<br>";
+output += "Số sách hết hàng: " + sachHet + "<br>";
+output += "Số sách tồn kho nhiều: " + tonNhieu + "<br>";
+output += "Số sách tồn kho bình thường: " + tonBinhThuong;
+
+document.getElementById("ketqua").innerHTML = output;
+
+</script>
+
+</body>
+</html>

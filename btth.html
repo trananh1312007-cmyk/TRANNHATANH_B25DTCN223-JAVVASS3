@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Menu thư viện</title>
+</head>
+
+<body>
+
+<h2>Chương trình quản lý thư viện</h2>
+
+<div id="ketqua"></div>
+
+<script>
+
+let output = "";
+
+/* ======================
+   CHỨC NĂNG 1: ĐĂNG NHẬP
+   ====================== */
+
+let matKhauDung = "admin123";
+let demSai = 0;
+let dangNhapThanhCong = false;
+
+while(demSai < 3){
+
+    let mk = prompt("Nhập mật khẩu:");
+
+    if(mk === matKhauDung){
+        dangNhapThanhCong = true;
+        break;
+    }else{
+        demSai++;
+    }
+}
+
+if(!dangNhapThanhCong){
+    document.getElementById("ketqua").innerHTML = "Đăng nhập không thành công – Dừng chương trình";
+}
+else{
+
+
+let chon = 0;
+
+while(chon !== 3){
+
+    chon = parseInt(prompt(
+        "MENU\n" +
+        "1. Nhập sách mới\n" +
+        "2. In khu vực sách\n" +
+        "3. Thoát\n" +
+        "Nhập lựa chọn:"
+    ));
+
+
+    if(chon === 1){
+
+        let soSach = parseInt(prompt("Bạn muốn nhập bao nhiêu cuốn sách?"));
+        while(soSach < 1 || isNaN(soSach)){
+            soSach = parseInt(prompt("Nhập số >=1:"));
+        }
+
+        let tongGia = 0;
+
+        for(let i=1;i<=soSach;i++){
+
+            let gia = parseInt(prompt("Nhập giá tiền cuốn sách thứ " + i));
+            while(gia <=0 || isNaN(gia)){
+                gia = parseInt(prompt("Nhập lại giá >0:"));
+            }
+
+            tongGia += gia;
+        }
+
+        output += "<p>Tổng giá trị nhập kho hôm nay: " + tongGia + "</p><hr>";
+    }
+
+
+    else if(chon === 2){
+
+        // 3 khu – mỗi khu 5 sách
+
+        for(let khu=1;khu<=3;khu++){
+            for(let k=1;k<=5;k++){
+                output += "Khu vực " + khu + " - Kệ " + k + "<br>";
+            }
+            output += "<br>";
+        }
+
+        output += "<hr>";
+    }
+
+
+    else if(chon === 3){
+        output += "<h3>Hẹn gặp lại!</h3>";
+        break;
+    }
+}
+
+document.getElementById("ketqua").innerHTML = output;
+
+}
+
+</script>
+
+</body>
+</html>

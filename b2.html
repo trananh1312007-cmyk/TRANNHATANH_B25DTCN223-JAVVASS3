@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Kiểm tra trả sách</title>
+</head>
+
+<body>
+
+<h2>Kết quả kiểm tra trả sách</h2>
+
+<div id="ketqua"></div>
+
+<script>
+
+let tongLuot = parseInt(prompt("Hôm nay có bao nhiêu lượt trả sách?"));
+
+while(tongLuot <= 0 || isNaN(tongLuot)){
+    tongLuot = parseInt(prompt("Nhập lại số nguyên dương:"));
+}
+
+let dem = 0;
+let demTraMuon = 0;
+let output = "";
+
+for(let i = 1; i <= tongLuot; i++){
+
+    let tenNguoi = prompt("Tên người trả:");
+    let tenSach = prompt("Tên sách:");
+
+    let soNgay = parseInt(prompt("Số ngày đã mượn:"));
+
+    while(soNgay < 1 || isNaN(soNgay)){
+        soNgay = parseInt(prompt("Số ngày phải >= 1. Nhập lại:"));
+    }
+
+    output += "<p>Người trả: " + tenNguoi + "<br>";
+    output += "Tên sách: " + tenSach + "<br>";
+    output += "Số ngày: " + soNgay + "<br>";
+
+    if(soNgay <= 14){
+        output += "Trạng thái: Trả đúng hạn</p><hr>";
+    }
+    else if(soNgay <= 21){
+        output += "Trạng thái: Trả muộn nhẹ – Phạt nhắc nhở</p><hr>";
+        demTraMuon++;
+    }
+    else{
+        output += "Trạng thái: Quá hạn nghiêm trọng – Cần ghi biên bản phạt</p><hr>";
+        demTraMuon++;
+    }
+
+    dem++;
+}
+
+output += "<h3>Tổng số lượt trả: " + dem + "</h3>";
+output += "<h3>Số lượt trả muộn (>=15 ngày): " + demTraMuon + "</h3>";
+
+document.getElementById("ketqua").innerHTML = output;
+
+</script>
+
+</body>
+</html>

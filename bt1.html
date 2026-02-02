@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quản lý mượn sách</title>
+</head>
+
+<body>
+
+<h2>Chương trình quản lý mượn sách</h2>
+
+<script>
+
+// hỏi số lượt mượn
+let tongLuot = parseInt(prompt("Hôm nay có bao nhiêu lượt mượn sách?"));
+
+while(tongLuot <= 0 || isNaN(tongLuot)){
+    tongLuot = parseInt(prompt("Nhập lại số nguyên dương:"));
+}
+
+let dem = 0;
+
+// vòng lặp nhập từng lượt
+for(let i = 1; i <= tongLuot; i++){
+
+    alert("Lượt mượn thứ " + i);
+
+    let tenNguoi = prompt("Tên người mượn:");
+    let tenSach = prompt("Tên sách:");
+    let soNgay = parseInt(prompt("Số ngày mượn (1–30):"));
+
+    while(soNgay < 1 || soNgay > 30 || isNaN(soNgay)){
+        soNgay = parseInt(prompt("Nhập lại số ngày (1–30):"));
+    }
+
+    if(soNgay > 14){
+        alert("Cảnh báo: Thời gian mượn vượt quy định (tối đa 14 ngày)");
+    } else {
+        alert("Mượn thành công");
+    }
+
+    dem++;
+}
+
+// in thống kê
+document.write("<h3>Tổng số lượt mượn hôm nay: " + dem + "</h3>");
+
+</script>
+
+</body>
+</html>

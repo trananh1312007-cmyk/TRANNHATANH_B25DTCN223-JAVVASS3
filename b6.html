@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Xử lý khiếu nại – phản hồi</title>
+</head>
+
+<body>
+
+<h2>Chương trình xử lý khiếu nại / phản hồi</h2>
+
+<div id="ketqua"></div>
+
+<script>
+
+let tiepTuc = "co";
+
+let nghiemTrong = 0;
+let trungBinh = 0;
+let nhe = 0;
+let deXuat = 0;
+let phanHoiTichCuc = 0;
+
+let output = "";
+
+while(tiepTuc === "co"){
+
+    tiepTuc = prompt("Có khiếu nại/phản hồi mới không? (co/khong)");
+
+    if(tiepTuc === "khong"){
+        break;
+    }
+
+    let tenBanDoc = prompt("Tên bạn đọc:");
+    while(tenBanDoc === ""){
+        tenBanDoc = prompt("Tên bạn đọc không được trống:");
+    }
+
+    let maBanDoc = prompt("Mã bạn đọc (có thể trống):");
+
+    let loai = parseInt(prompt("Loại phản hồi (1-Phàn nàn / Khiếu nại, 2-Đề xuất cải tiến, 3-Phản hồi tích cực):"));
+    while(loai !== 1 && loai !== 2 && loai !== 3){
+        loai = parseInt(prompt("Chỉ nhập 1, 2 hoặc 3:"));
+    }
+
+    let mucDo = parseInt(prompt("Mức độ nghiêm trọng (1-Nhẹ, 2-Trung bình, 3-Nghiêm trọng):"));
+    while(mucDo !== 1 && mucDo !== 2 && mucDo !== 3){
+        mucDo = parseInt(prompt("Chỉ nhập 1, 2 hoặc 3:"));
+    }
+
+    output += "<p>Bạn đọc: " + tenBanDoc + "<br>";
+
+    // xử lý theo bảng
+
+    if(loai === 1 && mucDo === 3){
+        output += "Chuyển ngay lãnh đạo cấp cao - Khiếu nại nghiêm trọng</p><hr>";
+        nghiemTrong++;
+    }
+    else if(loai === 1 && mucDo === 2){
+        output += "Ghi nhận xử lý trong ngày - Khiếu nại trung bình</p><hr>";
+        trungBinh++;
+    }
+    else if(loai === 1 && mucDo === 1){
+        output += "Xử lý ngay tại quầy - Khiếu nại nhẹ</p><hr>";
+        nhe++;
+    }
+    else if(loai === 2){
+        output += "Cảm ơn đề xuất cải tiến</p><hr>";
+        deXuat++;
+    }
+    else{
+        output += "Cảm ơn phản hồi tích cực</p><hr>";
+        phanHoiTichCuc++;
+    }
+}
+
+// báo cáo cuối ca
+output += "<h3>Báo cáo cuối ca</h3>";
+output += "Số khiếu nại nghiêm trọng: " + nghiemTrong + "<br>";
+output += "Số khiếu nại trung bình: " + trungBinh + "<br>";
+output += "Số khiếu nại nhẹ: " + nhe + "<br>";
+output += "Số đề xuất cải tiến: " + deXuat + "<br>";
+output += "Số phản hồi tích cực: " + phanHoiTichCuc;
+
+document.getElementById("ketqua").innerHTML = output;
+
+</script>
+
+</body>
+</html>
